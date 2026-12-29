@@ -5,17 +5,17 @@
 {% block content %}
 <div class="page-header">
     <h1>Üleslaadimine</h1>
-    <p>Lae siia üles Pythoni kodutööd analüüsimiseks.</p>
+    <p>Lae siia üles ühe kodutöö ülesande Pythoni lahendused ja vali enne analüüsi vastav nädal ning ülesande number.</p>
 </div>
 
 <div class="card">
     <form id="uploadForm" action="{{ url_for('upload_files') }}" method="POST" enctype="multipart/form-data">
         <label for="fileInput" class="drop-zone" id="dropZone">
             <div class="drop-zone-content">
-                <h3>Lohista failid siia</h3>
+                <h3>Lohista .py failid siia</h3>
                 <p>või vajuta siia, et failid valida</p>
             </div>
-            <input type="file" id="fileInput" name="files" multiple hidden>
+            <input type="file" id="fileInput" name="files" accept=".py" multiple hidden>
         </label>
 
         <div class="selected-files">
@@ -32,6 +32,52 @@
 </div>
 
 <div class="card">
+    <h2>Analüüsi seaded</h2>
+    <p class="muted-text">
+        Valitud nädalat kasutatakse õppematerjalidega sobivuse hindamisel.
+        AI näidislahendustega võrreldakse ainult sama nädala ja ülesande faile.
+    </p>
+
+    <form action="{{ url_for('run_analysis_route') }}" method="POST" class="analysis-form">
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="week">Kodutöö nädal</label>
+                <select id="week" name="week" required>
+                    {% for week in weeks %}
+                        <option value="{{ week }}"
+                                {% if analysis_meta and analysis_meta.week == week %}selected{% endif %}>
+                            {{ week }}. nädal
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="task_number">Ülesande number</label>
+                <select id="task_number" name="task_number" required>
+                    {% for task in task_numbers %}
+                        <option value="{{ task }}"
+                                {% if analysis_meta and analysis_meta.task_number == task %}selected{% endif %}>
+                            {{ task }}. ülesanne
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="button-row no-top-margin">
+            <button type="submit" class="primary-btn" {% if not uploaded_files %}disabled{% endif %}>
+                Analüüsi
+            </button>
+        </div>
+
+        {% if not uploaded_files %}
+            <p class="helper-text">Analüüsi saab käivitada pärast vähemalt ühe .py faili üleslaadimist.</p>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card">
     <h2>Üles laaditud failid</h2>
 
     {% if uploaded_files %}
@@ -41,11 +87,7 @@
             {% endfor %}
         </ul>
 
-        <div class="button-row top-spacing">
-            <form action="{{ url_for('run_analysis_route') }}" method="POST">
-                <button type="submit" class="primary-btn">Analüüsi</button>
-            </form>
-
+        <div class="button-row">
             <form action="{{ url_for('delete_all_files') }}" method="POST" onsubmit="return confirm('Kas kustutada kõik failid?');">
                 <button type="submit" class="danger-btn">Kustuta kõik failid</button>
             </form>

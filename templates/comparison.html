@@ -18,17 +18,31 @@
                 <strong>Parem fail:</strong> {{ file_b_name }}
             </div>
         </div>
+
+        <div class="highlight-legend">
+            <span class="legend-item">
+                <span class="legend-text future-text">Kollane tekst</span>
+                hiljem õpitav konstruktsioon
+            </span>
+
+            <span class="legend-item">
+                <span class="legend-text unknown-text">Punane tekst</span>
+                õppematerjalides puuduv konstruktsioon
+            </span>
+        </div>
     </div>
 
     <div class="comparison-grid">
         <div class="code-card">
             <div class="code-card-header">{{ file_a_name }}</div>
-            <pre class="code-block"><code>{{ file_a_content }}</code></pre>
+
+            <pre class="code-block code-lines"><code>{% for line in file_a_lines %}<span class="code-line"><span class="line-number">{{ line.number }}</span><span class="line-content">{% for segment in line.segments %}<span class="code-segment-{{ segment.type }}">{{ segment.text }}</span>{% endfor %}</span></span>{% endfor %}</code></pre>
         </div>
 
         <div class="code-card">
             <div class="code-card-header">{{ file_b_name }}</div>
-            <pre class="code-block"><code>{{ file_b_content }}</code></pre>
+
+            <pre class="code-block code-lines"><code>{% for line in file_b_lines %}<span class="code-line"><span class="line-number">{{ line.number }}</span><span class="line-content">{% for segment in line.segments %}<span class="code-segment-{{ segment.type }}">{{ segment.text }}</span>{% endfor %}</span></span>{% endfor %}</code></pre>
         </div>
     </div>
 {% else %}

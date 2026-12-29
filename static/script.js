@@ -7,6 +7,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    function isPythonFile(file) {
+        return file.name.toLowerCase().endsWith(".py");
+    }
+
     function updateSelectedFiles(files) {
         selectedFileList.innerHTML = "";
 
@@ -17,12 +21,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
         Array.from(files).forEach(file => {
             const li = document.createElement("li");
-            li.textContent = `${file.name} — valmis üleslaadimiseks`;
+
+            if (isPythonFile(file)) {
+                li.textContent = `${file.name} — valmis üleslaadimiseks`;
+            } else {
+                li.textContent = `${file.name} — ei sobi, lubatud on ainult .py failid`;
+                li.classList.add("file-error");
+            }
+
             selectedFileList.appendChild(li);
         });
     }
 
+    function filterPythonFiles(fileList) {
+        const dataTransfer = new DataTransfer();
+
+        Array.from(fileList).forEach(file => {
+            if (isPythonFile(file)) {
+                dataTransfer.items.add(file);
+            }
+        });
+
+        return dataTransfer.files;
+    }
+
     fileInput.addEventListener("change", function () {
+        fileInput.files = filterPythonFiles(fileInput.files);
         updateSelectedFiles(fileInput.files);
     });
 
@@ -39,8 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
         e.preventDefault();
         dropZone.classList.remove("dragover");
 
-        const files = e.dataTransfer.files;
-        fileInput.files = files;
-        updateSelectedFiles(files);
+        fileInput.files = filterPythonFiles(e.dataTransfer.files);
+        updateSelectedFiles(fileInput.files);
     });
 });

@@ -1,0 +1,77 @@
+{
+  "1": [
+    "assignment",
+    "print",
+    "input",
+    "arithmetic",
+    "f_string"
+  ],
+  "2": [
+    "if",
+    "comparison",
+    "boolean_logic",
+    "match_case",
+    "with"
+  ],
+  "3": [
+    "def",
+    "return",
+    "import",
+    "type_annotations"
+  ],
+  "4": [
+    "while",
+    "for",
+    "range",
+    "try_except",
+    "for_unpacking"
+  ],
+  "5": [
+    "string_methods",
+    "indexing",
+    "slicing",
+    "file_open",
+    "readline",
+    "write",
+    "close"
+  ],
+  "6": [],
+  "7": [
+    "list",
+    "readlines"
+  ],
+  "8": [
+    "list_methods",
+    "tuple",
+    "nested_list",
+    "list_comprehension"
+  ],
+  "9": [
+    "nested_loop"
+  ],
+  "10": [
+    "dict",
+    "set",
+    "dict_methods",
+    "set_methods",
+    "del_statement"
+  ],
+  "11": [
+    "collection_conversions"
+  ],
+  "12": [],
+  "13": [
+    "class",
+    "self_attribute",
+    "method_call"
+  ],
+  "14": [
+    "inheritance",
+    "pass",
+    "super_call",
+    "dunder_method"
+  ],
+  "15": [
+    "recursion"
+  ]
+}

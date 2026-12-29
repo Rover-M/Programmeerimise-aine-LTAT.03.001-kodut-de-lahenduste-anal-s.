@@ -275,6 +275,24 @@ body {
     border-color: #fca5a5;
 }
 
+.material-good {
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.material-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+}
+
+.material-bad {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
 .comparison-header {
     margin-bottom: 18px;
 }
@@ -367,4 +385,137 @@ body {
     .main-content {
         padding: 18px;
     }
+}
+
+.highlight-legend {
+    margin-top: 14px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-text {
+    font-weight: 800;
+}
+
+.future-text,
+.code-segment-future {
+    color: #facc15;
+    font-weight: 800;
+}
+
+.unknown-text,
+.code-segment-unknown {
+    color: #fb7185;
+    font-weight: 900;
+}
+
+.code-segment-normal {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.code-lines {
+    white-space: pre;
+}
+
+.code-line {
+    display: block;
+    min-height: 19px;
+}
+
+.line-number {
+    display: inline-block;
+    width: 42px;
+    padding-right: 12px;
+    color: #94a3b8;
+    text-align: right;
+    user-select: none;
+}
+
+.line-content {
+    white-space: pre;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 260px));
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-field label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #374151;
+}
+
+.form-field select {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background-color: white;
+    color: #111827;
+}
+
+.form-field select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.analysis-summary {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.no-top-margin {
+    margin-top: 0;
+}
+
+.file-error {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.primary-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.muted-text,
+.helper-text {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.helper-text {
+    margin-top: 10px;
 }

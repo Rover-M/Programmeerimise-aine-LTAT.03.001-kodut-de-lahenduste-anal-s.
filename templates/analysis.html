@@ -5,13 +5,51 @@
 {% block content %}
 <div class="page-header">
     <h1>Analüüs</h1>
-    <p>Siin kuvatakse failide omavaheline sarnasus.</p>
+    <p>Siin kuvatakse üles laaditud failide omavaheline sarnasus, AI näidislahendustega sarnasus ja õppematerjalidega sobivus.</p>
 </div>
 
 <div class="card">
-    <form action="{{ url_for('run_analysis_route') }}" method="POST">
-        <button type="submit" class="primary-btn">Käivita analüüs</button>
+    <form action="{{ url_for('run_analysis_route') }}" method="POST" class="analysis-form">
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="week">Kodutöö nädal</label>
+                <select id="week" name="week" required>
+                    {% for week in weeks %}
+                        <option value="{{ week }}"
+                                {% if analysis_meta and analysis_meta.week == week %}selected{% endif %}>
+                            {{ week }}. nädal
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="task_number">Ülesande number</label>
+                <select id="task_number" name="task_number" required>
+                    {% for task in task_numbers %}
+                        <option value="{{ task }}"
+                                {% if analysis_meta and analysis_meta.task_number == task %}selected{% endif %}>
+                            {{ task }}. ülesanne
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="button-row no-top-margin">
+            <button type="submit" class="primary-btn">Käivita analüüs</button>
+        </div>
     </form>
+
+    {% if analysis_meta %}
+        <div class="analysis-summary">
+            <span><strong>Nädal:</strong> {{ analysis_meta.week }}</span>
+            <span><strong>Ülesanne:</strong> {{ analysis_meta.task_number }}</span>
+            <span><strong>Tudengifaile:</strong> {{ analysis_meta.student_file_count }}</span>
+            <span><strong>AI näidislahendusi:</strong> {{ analysis_meta.ai_file_count }}</span>
+            <span><strong>Analüüsi aeg:</strong> {{ analysis_meta.elapsed_seconds }} s</span>
+        </div>
+    {% endif %}
 </div>
 
 <div class="card">
@@ -25,7 +63,7 @@
                         <th rowspan="2" class="group-end">Fail</th>
                         <th colspan="3" class="group-end">Tööde omavaheline võrdlus</th>
                         <th colspan="3" class="group-end">AI näidislahenduste võrdlus</th>
-                        <th rowspan="2">Õppematerjali sarnasus</th>
+                        <th rowspan="2">Õppematerjali sobivus</th>
                     </tr>
                     <tr>
                         <th>Kõige sarnasem töö</th>
@@ -83,7 +121,16 @@
                                 </span>
                             </td>
 
-                            <td>{{ result.ai_best_match_name }}</td>
+                            <td>
+                                {% if result.ai_best_match_name != "Puudub" %}
+                                    <a class="table-link"
+                                       href="{{ url_for('comparison_page', file_a=result.file_name, file_b=result.ai_best_match_name) }}">
+                                        {{ result.ai_best_match_name }}
+                                    </a>
+                                {% else %}
+                                    Puudub
+                                {% endif %}
+                            </td>
 
                             <td>
                                 <span class="percent-badge
@@ -113,13 +160,14 @@
 
                             <td>
                                 <span class="percent-badge
-                                    {% if result.material_similarity_value > 90 %}
-                                        percent-high
-                                    {% elif result.material_similarity_value >= 80 %}
-                                        percent-medium
+                                    {% if result.material_similarity_value == 100 %}
+                                        material-good
+                                    {% elif result.material_similarity_value >= 90 %}
+                                        material-warning
                                     {% else %}
-                                        percent-low
-                                    {% endif %}">
+                                        material-bad
+                                    {% endif %}"
+                                    title="Kasutatud konstruktsioonid: {{ result.used_features|join(', ') }}">
                                     {{ result.material_similarity }}
                                 </span>
                             </td>
